@@ -1,17 +1,10 @@
 ---
 title: "FriendKeep"
-tagline: "Keep in better touch with the people you care about."
-description: "A personal side project focused on helping you stay in touch with the people who matter."
-tech: []
+tagline: "Stay in touch with the friends you don't want to lose."
+description: "An iOS and Android app for keeping real friendships alive — play games together, share stories, memories, and pictures, and get a nudge when you start to drift out of contact."
+tech: ["iOS", "Android"]
 highlight: false
 order: 40
 ---
 
-<!--
-TODO: Replace this placeholder with the real description once the
-teeohhem/FriendKeep repository README is reachable. The repository is
-currently private or otherwise inaccessible, so no repo link is included
-and the details here are a short neutral placeholder.
--->
-
-A personal side project by Tom focused on helping you stay in better touch with the people you care about. The source repository is not currently public, so more details will land here once it is.
+An iOS and Android app for staying in touch with friends: play games together, share stories, memories, and pictures. Its purpose is to keep you from losing friends as you grow older — FriendKeep notices when you start to drift and gently nudges you back in contact.
