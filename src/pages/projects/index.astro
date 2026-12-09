@@ -1,0 +1,163 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base
+  title="Projects — Tom Alexander"
+  description="Side projects Tom Alexander has built: apps, extensions, hardware hacks, and small sites."
+>
+  <main id="main">
+    <section class="projects-index" aria-labelledby="projects-heading">
+      <div class="container projects-index__inner">
+        <p class="section-eyebrow">Projects</p>
+        <h1 id="projects-heading" class="section-title">Everything I've built.</h1>
+        <p class="projects-index__lede">
+          Side projects, shipped and in progress. Each one has its own page with a
+          little more detail.
+        </p>
+
+        <ul class="projects-index__list" role="list">
+          {projects.map((project) => (
+            <li class="projects-index__item">
+              <a class="projects-index__card" href={`/projects/${project.slug}`}>
+                {project.data.icon ? (
+                  <div class="projects-index__icon">
+                    <img src={project.data.icon} alt="" width="64" height="64" loading="lazy" />
+                  </div>
+                ) : (
+                  <div class="projects-index__icon projects-index__icon--placeholder" aria-hidden="true">
+                    {project.data.title.slice(0, 1)}
+                  </div>
+                )}
+                <div class="projects-index__text">
+                  <h2 class="projects-index__title">{project.data.title}</h2>
+                  <p class="projects-index__tagline">{project.data.tagline}</p>
+                  {project.data.tech.length > 0 && (
+                    <ul class="projects-index__tech" aria-label="Tech stack">
+                      {project.data.tech.map((t) => <li>{t}</li>)}
+                    </ul>
+                  )}
+                </div>
+                <Icon name="arrow-right" size="18" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .projects-index {
+    padding-top: var(--space-8);
+  }
+  .projects-index__inner {
+    max-width: var(--content-width);
+  }
+  .projects-index__lede {
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+    margin-bottom: var(--space-7);
+  }
+
+  .projects-index__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .projects-index__item {
+    margin: 0;
+  }
+  .projects-index__card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .projects-index__card:hover,
+  .projects-index__card:focus-visible {
+    text-decoration: none;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .projects-index__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .projects-index__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .projects-index__icon--placeholder {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+    color: var(--text-subtle);
+  }
+  .projects-index__text {
+    min-width: 0;
+  }
+  .projects-index__title {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+    color: var(--text);
+  }
+  .projects-index__tagline {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .projects-index__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+  }
+  .projects-index__tech li {
+    font-size: var(--fs-xs);
+    padding: 0.2rem 0.55rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  @media (max-width: 560px) {
+    .projects-index__card {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-4);
+    }
+    .projects-index__card > :last-child {
+      display: none;
+    }
+  }
+</style>

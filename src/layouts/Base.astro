@@ -65,6 +65,171 @@ const ogImage = new URL(image, Astro.site).toString();
     })} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-brand" href="/" aria-label="Home — Tom Alexander">Tom Alexander</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/projects">Projects</a>
+          <a href="/contact">Contact</a>
+          <a href="https://github.com/teeohhem" rel="noreferrer noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
     <slot />
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__brand">Tom Alexander</p>
+        <p class="site-footer__meta">
+          Built with <a href="https://astro.build" rel="noreferrer noopener">Astro</a>. Deployed on
+          <a href="https://vercel.com" rel="noreferrer noopener">Vercel</a>. Source on
+          <a href="https://github.com/teeohhem/tomralexander.com" rel="noreferrer noopener">GitHub</a>.
+        </p>
+        <nav class="site-footer__links" aria-label="Site">
+          <a href="/projects">Projects</a>
+          <a href="/contact">Contact</a>
+          <a href="/projects/taskgroups/privacy">TaskGroups privacy</a>
+        </nav>
+        <p class="site-footer__copy">© {new Date().getFullYear()} Tom Alexander</p>
+      </div>
+    </footer>
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0 0 var(--radius-sm) 0;
+    z-index: 1000;
+  }
+  .skip-link:focus {
+    left: 0;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: 56px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .site-brand {
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .site-brand:hover,
+  .site-brand:focus-visible {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .site-nav a {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    color: var(--text);
+    border-color: var(--border-strong);
+    text-decoration: none;
+  }
+
+  @media (max-width: 480px) {
+    .site-nav {
+      gap: var(--space-4);
+    }
+    .site-brand {
+      font-size: var(--fs-base);
+    }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding: var(--space-7) 0 var(--space-6);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .site-footer__brand {
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+    color: var(--text);
+    margin: 0;
+  }
+  .site-footer__meta,
+  .site-footer__copy {
+    color: var(--text-subtle);
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+  .site-footer__meta a {
+    color: var(--text-muted);
+    border-bottom: 1px dotted var(--border-strong);
+  }
+  .site-footer__meta a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    font-size: var(--fs-sm);
+  }
+  .site-footer__links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .site-footer__links a:hover,
+  .site-footer__links a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 720px) {
+    .site-footer__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+  }
+</style>

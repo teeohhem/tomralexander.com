@@ -12,8 +12,6 @@ const others = projects.filter((p) => !p.data.highlight);
 ---
 
 <Base>
-  <a class="skip-link" href="#main">Skip to content</a>
-
   <main id="main">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-heading">
@@ -106,7 +104,9 @@ const others = projects.filter((p) => !p.data.highlight);
                   </div>
                 )}
                 <div class="project-card__heading">
-                  <h3 class="project-card__title">{project.data.title}</h3>
+                  <h3 class="project-card__title">
+                    <a href={`/projects/${project.slug}`}>{project.data.title}</a>
+                  </h3>
                   <p class="project-card__tagline">{project.data.tagline}</p>
                 </div>
               </header>
@@ -122,8 +122,12 @@ const others = projects.filter((p) => !p.data.highlight);
               )}
 
               <div class="project-card__links">
+                <a class="project-link project-link--primary" href={`/projects/${project.slug}`}>
+                  <span>Details</span>
+                  <Icon name="arrow-right" size="14" />
+                </a>
                 {project.data.url && (
-                  <a class="project-link project-link--primary" href={project.data.url} rel="noreferrer noopener">
+                  <a class="project-link" href={project.data.url} rel="noreferrer noopener">
                     <span>Visit</span>
                     <Icon name="external" size="14" />
                   </a>
@@ -143,9 +147,15 @@ const others = projects.filter((p) => !p.data.highlight);
           <div class="project-grid project-grid--muted">
             {others.map((project) => (
               <article class="project-card project-card--muted">
-                <h3 class="project-card__title project-card__title--sm">{project.data.title}</h3>
+                <h3 class="project-card__title project-card__title--sm">
+                  <a href={`/projects/${project.slug}`}>{project.data.title}</a>
+                </h3>
                 <p class="project-card__tagline">{project.data.tagline}</p>
                 <div class="project-card__links">
+                  <a class="project-link" href={`/projects/${project.slug}`}>
+                    <span>Details</span>
+                    <Icon name="arrow-right" size="14" />
+                  </a>
                   {project.data.url && (
                     <a class="project-link" href={project.data.url} rel="noreferrer noopener">
                       <span>Visit</span>
@@ -163,6 +173,13 @@ const others = projects.filter((p) => !p.data.highlight);
             ))}
           </div>
         )}
+
+        <p class="projects__all">
+          <a href="/projects">
+            <span>See all projects</span>
+            <Icon name="arrow-right" size="14" />
+          </a>
+        </p>
       </div>
     </section>
 
@@ -208,35 +225,9 @@ const others = projects.filter((p) => !p.data.highlight);
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__brand">Tom Alexander</p>
-      <p class="footer__meta">
-        Built with <a href="https://astro.build" rel="noreferrer noopener">Astro</a>. Deployed on
-        <a href="https://vercel.com" rel="noreferrer noopener">Vercel</a>. Source on
-        <a href="https://github.com/teeohhem/tomralexander.com" rel="noreferrer noopener">GitHub</a>.
-      </p>
-      <p class="footer__copy">© {new Date().getFullYear()} Tom Alexander</p>
-    </div>
-  </footer>
 </Base>
 
 <style>
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    background: var(--accent);
-    color: var(--accent-contrast);
-    padding: 0.5rem 0.75rem;
-    border-radius: 0 0 var(--radius-sm) 0;
-    z-index: 1000;
-  }
-  .skip-link:focus {
-    left: 0;
-  }
-
   /* HERO */
   .hero {
     padding-top: var(--space-9);
@@ -460,6 +451,39 @@ const others = projects.filter((p) => !p.data.highlight);
   .project-card__title--sm {
     font-size: var(--fs-lg);
   }
+  .project-card__title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+  .project-card__title a:hover,
+  .project-card__title a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .projects__all {
+    margin: var(--space-7) 0 0;
+    text-align: center;
+  }
+  .projects__all a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 0.25rem;
+  }
+  .projects__all a:hover,
+  .projects__all a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
   .project-card__tagline {
     font-size: var(--fs-sm);
     color: var(--text-muted);
@@ -609,46 +633,4 @@ const others = projects.filter((p) => !p.data.highlight);
     font-size: var(--fs-sm);
   }
 
-  /* FOOTER */
-  .footer {
-    border-top: 1px solid var(--border);
-    background: var(--bg-elevated);
-    padding: var(--space-7) 0 var(--space-6);
-  }
-  .footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
-  .footer__brand {
-    font-family: var(--font-serif);
-    font-size: var(--fs-lg);
-    color: var(--text);
-    margin: 0;
-  }
-  .footer__meta,
-  .footer__copy {
-    color: var(--text-subtle);
-    font-size: var(--fs-sm);
-    margin: 0;
-  }
-  .footer__meta a {
-    color: var(--text-muted);
-    border-bottom: 1px dotted var(--border-strong);
-  }
-  .footer__meta a:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    text-decoration: none;
-  }
-
-  @media (max-width: 720px) {
-    .footer__inner {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-2);
-    }
-  }
 </style>
