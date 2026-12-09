@@ -1,0 +1,288 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+const hasBody = project.body.trim().length > 0;
+const hasPrivacyPolicy = project.slug === 'taskgroups';
+---
+
+<Base
+  title={`${project.data.title} — Tom Alexander`}
+  description={project.data.description}
+  image={project.data.icon ?? '/images/tom.jpg'}
+>
+  <main id="main">
+    <article class="project">
+      <div class="container project__inner">
+        <p class="project__back">
+          <a href="/projects">
+            <Icon name="arrow-right" size="14" class="project__back-icon" />
+            <span>All projects</span>
+          </a>
+        </p>
+
+        <header class="project__header">
+          {project.data.icon && (
+            <div class="project__icon">
+              <img
+                src={project.data.icon}
+                alt={`${project.data.title} icon`}
+                width="96"
+                height="96"
+              />
+            </div>
+          )}
+          <div class="project__heading">
+            <p class="section-eyebrow">Project</p>
+            <h1 class="project__title">{project.data.title}</h1>
+            <p class="project__tagline">{project.data.tagline}</p>
+          </div>
+        </header>
+
+        <div class="project__meta">
+          {project.data.tech.length > 0 && (
+            <ul class="project__tech" aria-label="Tech stack">
+              {project.data.tech.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
+
+          <div class="project__links">
+            {project.data.url && (
+              <a class="chip chip--primary" href={project.data.url} rel="noreferrer noopener">
+                <Icon name="external" size="16" />
+                <span>Visit</span>
+              </a>
+            )}
+            {project.data.repo && (
+              <a class="chip chip--ghost" href={project.data.repo} rel="noreferrer noopener">
+                <Icon name="github" size="16" />
+                <span>Source</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <section class="project__body" aria-label="Overview">
+          <p class="project__summary">{project.data.description}</p>
+
+          {hasBody && (
+            <div class="project__prose">
+              <Content />
+            </div>
+          )}
+        </section>
+
+        {hasPrivacyPolicy && (
+          <aside class="project__aside" aria-label="Related documents">
+            <h2 class="project__aside-title">For users</h2>
+            <ul>
+              <li>
+                <a href="/projects/taskgroups/privacy">
+                  TaskGroups privacy policy
+                  <Icon name="arrow-right" size="14" />
+                </a>
+              </li>
+            </ul>
+          </aside>
+        )}
+      </div>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .project {
+    padding-top: var(--space-7);
+  }
+  .project__inner {
+    max-width: var(--content-width);
+  }
+
+  .project__back {
+    margin: 0 0 var(--space-6);
+  }
+  .project__back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .project__back a:hover,
+  .project__back a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .project__back a :global(.project__back-icon) {
+    transform: rotate(180deg);
+  }
+
+  .project__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+  .project__icon {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .project__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project__heading {
+    min-width: 0;
+  }
+  .project__title {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.05;
+  }
+  .project__tagline {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-lg);
+    line-height: 1.4;
+  }
+
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-6);
+  }
+  .project__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .project__tech li {
+    font-size: var(--fs-xs);
+    padding: 0.25rem 0.6rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .project__summary {
+    font-size: var(--fs-lg);
+    color: var(--text);
+    margin: 0 0 var(--space-5);
+  }
+  .project__prose {
+    color: var(--text-muted);
+    font-size: var(--fs-base);
+    line-height: 1.7;
+  }
+  .project__prose :global(p) {
+    margin: 0 0 var(--space-4);
+  }
+  .project__prose :global(a) {
+    color: var(--text);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .project__prose :global(a:hover),
+  .project__prose :global(a:focus-visible) {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .project__prose :global(code) {
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--bg-muted);
+    padding: 0.08em 0.35em;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .project__aside {
+    margin-top: var(--space-7);
+    padding: var(--space-5) var(--space-6);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .project__aside-title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+  }
+  .project__aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .project__aside li + li {
+    margin-top: var(--space-2);
+  }
+  .project__aside a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 0.15rem;
+  }
+  .project__aside a:hover,
+  .project__aside a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 560px) {
+    .project__header {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .project__meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+  }
+</style>
