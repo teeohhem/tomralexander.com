@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base
+  title="Contact — Tom Alexander"
+  description="How to get in touch with Tom Alexander."
+>
+  <main id="main">
+    <section class="contact" aria-labelledby="contact-heading">
+      <div class="container contact__inner">
+        <p class="section-eyebrow">Contact</p>
+        <h1 id="contact-heading" class="section-title">Get in touch.</h1>
+
+        <p class="contact__lede">
+          Email is the fastest way to reach me. GitHub works too, and you can find me
+          through ClickHouse's community channels for anything work-related.
+        </p>
+
+        <ul class="contact__list" role="list">
+          <li class="contact__item">
+            <a class="contact__link" href="mailto:teeohhem@gmail.com">
+              <span class="contact__icon" aria-hidden="true">@</span>
+              <span class="contact__text">
+                <span class="contact__label">Email</span>
+                <span class="contact__value">teeohhem@gmail.com</span>
+              </span>
+              <Icon name="arrow-right" size="18" />
+            </a>
+          </li>
+
+          <li class="contact__item">
+            <a
+              class="contact__link"
+              href="https://github.com/teeohhem"
+              rel="noreferrer noopener"
+            >
+              <span class="contact__icon"><Icon name="github" size="22" /></span>
+              <span class="contact__text">
+                <span class="contact__label">GitHub</span>
+                <span class="contact__value">@teeohhem</span>
+              </span>
+              <Icon name="arrow-right" size="18" />
+            </a>
+          </li>
+
+          <li class="contact__item">
+            <a
+              class="contact__link"
+              href="https://clickhouse.com"
+              rel="noreferrer noopener"
+            >
+              <span class="contact__icon"><Icon name="clickhouse" size="22" /></span>
+              <span class="contact__text">
+                <span class="contact__label">Work</span>
+                <span class="contact__value">ClickHouse — ClickStack / HyperDX team</span>
+              </span>
+              <Icon name="external" size="18" />
+            </a>
+          </li>
+        </ul>
+
+        <p class="contact__note">
+          No contact form — this site is a static Astro build with no backend.
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .contact {
+    padding-top: var(--space-8);
+  }
+  .contact__inner {
+    max-width: var(--content-width);
+  }
+  .contact__lede {
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .contact__item {
+    margin: 0;
+  }
+  .contact__link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  a.contact__link:hover,
+  a.contact__link:focus-visible {
+    text-decoration: none;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .contact__link--static {
+    cursor: default;
+    opacity: 0.85;
+  }
+  .contact__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    background: var(--bg-muted);
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+  }
+  .contact__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .contact__label {
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+    color: var(--text);
+  }
+  .contact__value {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+  }
+  .contact__value em {
+    font-style: italic;
+  }
+
+  .contact__note {
+    color: var(--text-subtle);
+    font-size: var(--fs-sm);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-5);
+  }
+</style>
