@@ -1,0 +1,182 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+---
+
+<Base
+  title="TaskGroups Privacy Policy — Tom Alexander"
+  description="Privacy policy for the TaskGroups Chrome extension. TaskGroups stores all state locally in chrome.storage.local, makes no network requests, and ships no analytics or tracking."
+>
+  <main id="main">
+    <article class="policy">
+      <div class="container policy__inner">
+        <p class="policy__back">
+          <a href="/projects/taskgroups">
+            <Icon name="arrow-right" size="14" class="policy__back-icon" />
+            <span>Back to TaskGroups</span>
+          </a>
+        </p>
+
+        <header class="policy__header">
+          <p class="section-eyebrow">TaskGroups</p>
+          <h1 class="policy__title">TaskGroups Privacy Policy</h1>
+          <p class="policy__updated">Last updated: December 9, 2026</p>
+        </header>
+
+        <div class="policy__body">
+          <p>
+            <strong>Short version.</strong> TaskGroups stores every byte of its state locally in chrome.storage.local. It makes no network requests, loads no remote code, and ships no analytics or tracking. Your tabs, tasks, notes, and Recently closed history never leave your device.
+          </p>
+
+          <h2>What data TaskGroups reads</h2>
+          <p>To do its job, TaskGroups reads this information from Chrome's tabs and tabGroups APIs:</p>
+          <ul>
+            <li>URL, title, favicon URL, and pinned state of your open tabs.</li>
+            <li>Tab-group membership, so the active task's tabs can be grouped and labeled in the tab strip.</li>
+          </ul>
+          <p>TaskGroups does not read page contents, form inputs, cookies, passwords, or your general browsing history.</p>
+
+          <h2>What data TaskGroups stores</h2>
+          <p>
+            One JSON blob in chrome.storage.local under the key <code>taskspace.state.v1</code>. (The key was chosen before the product was renamed to TaskGroups; it is deliberately kept so existing users' data survives the rename unchanged.) It contains:
+          </p>
+          <ul>
+            <li>Tasks you created (title, notes, due date, source icon).</li>
+            <li>Tab references — URL, title, favicon, pinned state, order, which task each tab belongs to, when you last focused it.</li>
+            <li>Recently-closed history (last 7 days, up to 200 entries).</li>
+            <li>Your extension settings.</li>
+            <li>A one-time schema-migration backup snapshot (<code>taskspace.backup.v&lt;n&gt;</code>), kept so an unexpected migration bug can't lose your data.</li>
+          </ul>
+
+          <h2>Where the data lives</h2>
+          <p>
+            Only in the browser profile on your own device. It's not synchronized across devices and never transmitted to us or any third party.
+          </p>
+
+          <h2>What data TaskGroups sends out</h2>
+          <p>
+            None. The extension makes no outgoing network requests. You can confirm this by opening Chrome DevTools against the side panel and watching the Network tab — it stays empty.
+          </p>
+
+          <h2>Who has access to your data</h2>
+          <ul>
+            <li><strong>You.</strong> Via the side panel, via the Export JSON button, or via the error-screen Export data fallback.</li>
+            <li><strong>Nobody else.</strong> TaskGroups's authors cannot see your data because the extension never sends it anywhere.</li>
+          </ul>
+
+          <h2>How to inspect, export, or delete your data</h2>
+          <ul>
+            <li><strong>Inspect or export:</strong> open the side panel and click Export JSON in the footer.</li>
+            <li><strong>Delete:</strong> in chrome://extensions, click Remove on TaskGroups. Chrome clears all extension storage on uninstall.</li>
+          </ul>
+
+          <h2>Children's data</h2>
+          <p>
+            TaskGroups is not directed at children under 13 and does not knowingly collect any information from them (or from anyone else).
+          </p>
+
+          <h2>Changes to this policy</h2>
+          <p>
+            If we ever change this policy we'll update the date at the top and note the change in the extension's release notes.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            If you would like to contact us to understand more about this Policy or wish to contact us concerning any matter relating to individual rights and your Personal Information, you may send an email to <a href="mailto:teeohhem@gmail.com">teeohhem@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .policy {
+    padding-top: var(--space-7);
+  }
+  .policy__inner {
+    max-width: var(--content-width);
+  }
+
+  .policy__back {
+    margin: 0 0 var(--space-6);
+  }
+  .policy__back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .policy__back a:hover,
+  .policy__back a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .policy__back a :global(.policy__back-icon) {
+    transform: rotate(180deg);
+  }
+
+  .policy__header {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+  .policy__title {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.05;
+  }
+  .policy__updated {
+    margin: 0;
+    color: var(--text-subtle);
+    font-size: var(--fs-sm);
+  }
+
+  .policy__body {
+    color: var(--text-muted);
+    font-size: var(--fs-base);
+    line-height: 1.7;
+  }
+  .policy__body h2 {
+    margin: var(--space-7) 0 var(--space-3);
+    font-size: var(--fs-xl);
+    color: var(--text);
+  }
+  .policy__body p {
+    margin: 0 0 var(--space-4);
+  }
+  .policy__body ul {
+    margin: 0 0 var(--space-4);
+    padding-left: var(--space-5);
+  }
+  .policy__body li {
+    margin-bottom: var(--space-2);
+  }
+  .policy__body strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .policy__body a {
+    color: var(--text);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .policy__body a:hover,
+  .policy__body a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .policy__body code {
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--bg-muted);
+    padding: 0.08em 0.35em;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+</style>
